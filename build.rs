@@ -146,7 +146,9 @@ fn main() {
     };
     build.define("VERSION", format!("{:?}", version).as_str());
     build.define("__STDC_WANT_LIB_EXT2__", "1");
-    build.define("HAVE_QSORT_R", "1");
+    if env::var_os("CARGO_CFG_UNIX").is_some() {
+        build.define("HAVE_QSORT_R", "1");
+    }
     build.compile("libfyaml");
 }
 
